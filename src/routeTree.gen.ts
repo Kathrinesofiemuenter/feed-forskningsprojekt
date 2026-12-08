@@ -19,7 +19,6 @@ import { Route as AuthenticatedSurveyRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authenticated/admin/analytics'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin/users'
-import { Route as ApiPublicPurgeVideosRouteImport } from './routes/api/public/purge-videos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -71,11 +70,6 @@ const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
-const ApiPublicPurgeVideosRoute = ApiPublicPurgeVideosRouteImport.update({
-  id: '/api/public/purge-videos',
-  path: '/api/public/purge-videos',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -86,7 +80,6 @@ export interface FileRoutesByFullPath {
   '/survey': typeof AuthenticatedSurveyRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
-  '/api/public/purge-videos': typeof ApiPublicPurgeVideosRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -97,7 +90,6 @@ export interface FileRoutesByTo {
   '/survey': typeof AuthenticatedSurveyRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
-  '/api/public/purge-videos': typeof ApiPublicPurgeVideosRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -111,7 +103,6 @@ export interface FileRoutesById {
   '/_authenticated/survey': typeof AuthenticatedSurveyRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
-  '/api/public/purge-videos': typeof ApiPublicPurgeVideosRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -125,7 +116,6 @@ export interface FileRouteTypes {
     | '/survey'
     | '/admin/analytics'
     | '/admin/users'
-    | '/api/public/purge-videos'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -136,7 +126,6 @@ export interface FileRouteTypes {
     | '/survey'
     | '/admin/analytics'
     | '/admin/users'
-    | '/api/public/purge-videos'
     | '/admin'
   id:
     | '__root__'
@@ -149,7 +138,6 @@ export interface FileRouteTypes {
     | '/_authenticated/survey'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/users'
-    | '/api/public/purge-videos'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -157,7 +145,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
-  ApiPublicPurgeVideosRoute: typeof ApiPublicPurgeVideosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,13 +219,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/api/public/purge-videos': {
-      id: '/api/public/purge-videos'
-      path: '/api/public/purge-videos'
-      fullPath: '/api/public/purge-videos'
-      preLoaderRoute: typeof ApiPublicPurgeVideosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -281,7 +261,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
-  ApiPublicPurgeVideosRoute: ApiPublicPurgeVideosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

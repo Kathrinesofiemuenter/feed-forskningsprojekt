@@ -27,3 +27,5 @@
 - [x] Extend and spread out temporary login retries.
 - [x] Save survey/memo locally before sending, retry temporary refusals, and show delivery status.
 - [x] Verify improvements with 11 tests and a real survey/recording flow including an injected 429; assess video compatibility separately without replacing originals. Sample is H.264/AAC MOV; bulk conversion and published 100-user retest are not performed.
+
+- [x] Delete all 1,094 feed videos and all 2,191 stored files (~52 GB); verified 0 video rows and 0 storage files afterwards, temporary bulk-delete helper removed, build OK.
