@@ -22,6 +22,7 @@ export type Database = {
           usage_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           seconds?: number
@@ -44,6 +45,7 @@ export type Database = {
           id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -71,6 +73,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           bekymret: number
           ensom: number
@@ -107,6 +110,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -125,6 +129,7 @@ export type Database = {
           video_id: string
           viewed_at: string
         }
+        ComputedFields: never
         Insert: {
           user_id: string
           video_id: string
@@ -144,6 +149,7 @@ export type Database = {
           video_id: string
           watched_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           user_id: string
@@ -168,6 +174,7 @@ export type Database = {
           title: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -199,6 +206,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           duration_seconds: number
           id?: string
